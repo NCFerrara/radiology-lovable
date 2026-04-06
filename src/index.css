@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui HSL tokens */
+    --background: 240 6% 10%;
+    --foreground: 210 40% 93%;
+    --card: 240 6% 12%;
+    --card-foreground: 210 40% 93%;
+    --popover: 240 6% 12%;
+    --popover-foreground: 210 40% 93%;
+    --primary: 197 44% 38%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 4% 20%;
+    --secondary-foreground: 210 40% 93%;
+    --muted: 240 4% 20%;
+    --muted-foreground: 215 14% 57%;
+    --accent: 197 44% 38%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 4% 24%;
+    --input: 240 4% 24%;
+    --ring: 197 44% 38%;
+    --radius: 0.75rem;
+
+    /* Original design tokens (hex/rgba) */
+    --clr-bg-primary: #1a1a1e;
+    --clr-bg-secondary: #161618;
+    --clr-bg-tertiary: #2e2e32;
+    --clr-bg-elevated: #222226;
+    --clr-text-primary: #e6edf3;
+    --clr-text-secondary: #8b949e;
+    --clr-text-muted: #555e6c;
+    --clr-accent: #3b6f88;
+    --clr-accent-hover: #4da8da;
+    --clr-accent-muted: rgba(59, 111, 136, 0.19);
+    --clr-highlight: #8be0ff;
+    --clr-accent-secondary: #5eafc8;
+    --clr-border: #3a3a3e;
+    --clr-border-muted: #2a2a2e;
+    --clr-critical: #ff4d4d;
+    --clr-warning: #ffb84d;
+    --clr-success: #4dff88;
+    --clr-info: #8be0ff;
+    --clr-overcall: #ff6b6b;
+    --clr-undercall: #ffd93d;
+    --clr-clean: #6bcb77;
+    --clr-posterior: #4da8da;
+    --clr-baseline: #6b6b80;
+    --clr-sensitivity: #ff8c42;
+    --clr-clean-tint: #1b4332;
+    --clr-overcall-tint: #3d1f1f;
+    --clr-undercall-tint: #3d2e00;
+    --clr-sensitivity-tint: #3d2500;
+    --clr-tp: #1b4332;
+    --clr-fn: #3d2e00;
+    --clr-fp: #3d1f1f;
+    --clr-tn: #2e2e32;
+    --clr-chart-grid: #2e2e32;
+    --clr-chart-axis: #8b949e;
+    --clr-chart-tooltip-bg: #222226;
+    --clr-chart-tooltip-border: #3a3a3e;
+    --clr-chart-tooltip-text: #e6edf3;
+
+    /* Dashboard V3 tokens */
+    --dashboard-v3-canvas: #0b0e14;
+    --dashboard-v3-surface: #121722;
+    --dashboard-v3-surface-strong: #0f141d;
+    --dashboard-v3-border: rgba(118, 133, 160, 0.18);
+    --dashboard-v3-border-strong: rgba(118, 133, 160, 0.28);
+    --dashboard-v3-divider: rgba(118, 133, 160, 0.16);
+    --dashboard-v3-top-highlight: rgba(255, 255, 255, 0.11);
+    --dashboard-v3-text: #eef4ff;
+    --dashboard-v3-text-secondary: rgba(226, 234, 250, 0.72);
+    --dashboard-v3-text-tertiary: rgba(226, 234, 250, 0.44);
+    --dashboard-v3-label: rgba(226, 234, 250, 0.38);
+    --dashboard-v3-teal: #2ad4c5;
+    --dashboard-v3-red: #ff6b72;
+    --dashboard-v3-amber: #f3ab43;
+    --dashboard-v3-blue: #68a8ff;
+    --dashboard-v3-green: #4bd488;
+    --dashboard-v3-row-hover: rgba(255, 255, 255, 0.03);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--clr-text-primary);
+  background: var(--clr-bg-primary);
+}
+
+body,
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--clr-accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ── Dashboard V3 Shell ─────────────────────────────────────── */
+
+.dashboard-v3-shell {
+  background:
+    radial-gradient(circle at top left, rgba(42, 212, 197, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(104, 168, 255, 0.07), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 18%),
+    var(--dashboard-v3-canvas);
+  color: var(--dashboard-v3-text);
+}
+
+.dashboard-v3-content {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ── Dashboard V3 Panel (glassmorphism card) ───────────────── */
+
+.dashboard-v3-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--dashboard-v3-border);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 23, 34, 0.98) 0%,
+    rgba(15, 20, 29, 0.98) 100%
+  );
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.32);
+}
+
+.dashboard-v3-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1px;
+  right: 1px;
+  height: 1px;
+  border-radius: 22px 22px 0 0;
+  background: var(--dashboard-v3-top-highlight);
+  pointer-events: none;
+}
+
+/* ── Dashboard V3 Typography ───────────────────────────────── */
+
+.dashboard-v3-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dashboard-v3-label);
+}
+
+.dashboard-v3-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.dashboard-v3-section-heading::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: var(--dashboard-v3-teal);
+  box-shadow: 0 0 18px rgba(42, 212, 197, 0.45);
+}
+
+.dashboard-v3-stat-value {
+  font-size: 52px;
+  line-height: 0.95;
+  font-weight: 300;
+  letter-spacing: -0.055em;
+}
+
+/* ── Dashboard V3 Table ────────────────────────────────────── */
+
+.dashboard-v3-table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dashboard-v3-table thead th {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--dashboard-v3-divider);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dashboard-v3-label);
+}
+
+.dashboard-v3-table thead th:first-child,
+.dashboard-v3-table tbody td:first-child {
+  padding-left: 24px;
+}
+
+.dashboard-v3-table thead th:last-child,
+.dashboard-v3-table tbody td:last-child {
+  padding-right: 24px;
+}
+
+.dashboard-v3-table tbody td {
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--dashboard-v3-divider);
+  vertical-align: middle;
+}
+
+.dashboard-v3-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-v3-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.dashboard-v3-table tbody tr:hover {
+  background-color: var(--dashboard-v3-row-hover);
+}
+
+/* ── Dashboard V3 Pill / Badge ─────────────────────────────── */
+
+.dashboard-v3-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Dashboard V3 Sub-panel ────────────────────────────────── */
+
+.dashboard-v3-subpanel {
+  border: 1px solid var(--dashboard-v3-divider);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ── Dashboard V3 Links ────────────────────────────────────── */
+
+.dashboard-v3-link {
+  color: var(--dashboard-v3-teal);
+  text-decoration: none;
+}
+
+.dashboard-v3-link:hover {
+  color: #6ee6da;
+}
